@@ -178,3 +178,14 @@ def test_cli_predictions_and_missing_input_handling(
     assert proc.returncode == 1
     assert proc.stderr.strip() == 'Usage: python tickets.py "<ticket text>"'
     assert "Traceback" not in proc.stderr
+
+
+def test_cli_tamil_script_routes_to_needs_human_and_top_words_nonpositive_n(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert tickets.main(["இணையம் வேலை செய்யவில்லை"]) == 0
+    assert capsys.readouterr().out.strip() == "needs_human (0.28) - send to a support agent"
+
+    df = pd.read_csv(PROJECT_ROOT / "data" / "tickets.csv", dtype=str, keep_default_na=False)
+    model, _, _, _ = tickets.train_and_evaluate(df)
+    assert tickets.top_words(model, "billing", n=0) == []

@@ -1,20 +1,20 @@
-task_domain,sample_origin,record_id,model_used,input_summary,actual_label,predicted_label,confidence_or_prob,human_review_flag,match_status
-Churn Prediction,Held-out Test Set (customers.csv),MFN1345,logistic_balanced,"tenure=40m, plan=Plus, pay=Cash, calls=4",Yes (1),Yes (1),0.82,Retention Review,Correct
-Churn Prediction,Held-out Test Set (customers.csv),MFN1016,logistic_balanced,"tenure=23m, plan=Basic, pay=Cash, calls=3",Yes (1),Yes (1),0.845,Retention Review,Correct
-Churn Prediction,Held-out Test Set (customers.csv),MFN1170,logistic_balanced,"tenure=16m, plan=Basic, pay=Cash, calls=3",Yes (1),Yes (1),0.883,Retention Review,Correct
-Churn Prediction,Held-out Test Set (customers.csv),MFN1359,logistic_balanced,"tenure=42m, plan=Pro, pay=UPI, calls=2",Yes (1),No (0),0.311,No Action,Incorrect
-Churn Prediction,Held-out Test Set (customers.csv),MFN1566,logistic_balanced,"tenure=56m, plan=Pro, pay=UPI, calls=2",Yes (1),No (0),0.215,No Action,Incorrect
-Churn Prediction,Held-out Test Set (customers.csv),MFN1222,logistic_balanced,"tenure=5m, plan=Plus, pay=Cash, calls=1",No (0),Yes (1),0.712,Retention Review,Incorrect
-Churn Prediction,Held-out Test Set (customers.csv),MFN1112,logistic_balanced,"tenure=19m, plan=Pro, pay=AutoPay, calls=1",No (0),No (0),0.363,No Action,Correct
-Churn Prediction,Held-out Test Set (customers.csv),MFN1364,logistic_balanced,"tenure=37m, plan=Basic, pay=AutoPay, calls=1",No (0),No (0),0.302,No Action,Correct
-Churn Prediction,Held-out Test Set (customers.csv),MFN1181,logistic_balanced,"tenure=49m, plan=Pro, pay=AutoPay, calls=0",No (0),No (0),0.2,No Action,Correct
-Churn Prediction,Held-out Test Set (customers.csv),MFN1470,logistic_balanced,"tenure=37m, plan=Plus, pay=UPI, calls=0",No (0),No (0),0.17,No Action,Correct
-Support Ticket NLP,Held-out Test Set (tickets.csv),T715,TF-IDF (1-2) + MultinomialNB(0.1),sir bill romba adhigam this month why kindly do the needful,billing,billing,0.96,Auto-Route,Correct
-Support Ticket NLP,Held-out Test Set (tickets.csv),T615,TF-IDF (1-2) + MultinomialNB(0.1),sir please schedule installation on sunday - customer id MFN1335,installation,installation,0.98,Auto-Route,Correct
-Support Ticket NLP,Held-out Test Set (tickets.csv),T587,TF-IDF (1-2) + MultinomialNB(0.1),urgent: internet completely down in our street!!,no_connection,no_connection,0.99,Auto-Route,Correct
-Support Ticket NLP,Held-out Test Set (tickets.csv),T515,TF-IDF (1-2) + MultinomialNB(0.1),"Hello video calls keep freezing, speed is low?",slow_speed,slow_speed,0.99,Auto-Route,Correct
-Support Ticket NLP,Held-out Test Set (tickets.csv),T660,TF-IDF (1-2) + MultinomialNB(0.1),"bill paid, please activate connection soon",installation,billing,0.52,Auto-Route,Incorrect
-Support Ticket NLP,Illustrative CLI Probe (full model),CLI_01,TF-IDF (1-2) + MultinomialNB(0.1),Net not working since morning,Unlabeled Probe,no_connection,1.0,Auto-Route,N/A (Probe)
-Support Ticket NLP,Illustrative CLI Probe (full model),CLI_02,TF-IDF (1-2) + MultinomialNB(0.1),bill amount double this month,Unlabeled Probe,billing,1.0,Auto-Route,N/A (Probe)
-Support Ticket NLP,Illustrative CLI Probe (full model),CLI_03,TF-IDF (1-2) + MultinomialNB(0.1),hello,Unlabeled Probe,needs_human,0.36,Send to Agent,N/A (Probe)
-Support Ticket NLP,Illustrative CLI Probe (full model),CLI_04,TF-IDF (1-2) + MultinomialNB(0.1),[Tamil script: internet not working],Unlabeled Probe,needs_human,0.28,Send to Agent,N/A (Probe)
+evaluation_group,task_domain,sample_origin,record_id,model_used,input_summary,actual_label,predicted_label,confidence_or_prob,human_review_flag,match_status
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1345,logistic_balanced,"tenure=40m, plan=Plus, pay=Cash, calls=4",Yes (1),Yes (1),0.820,Retention Review,Correct
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1016,logistic_balanced,"tenure=23m, plan=Basic, pay=Cash, calls=3",Yes (1),Yes (1),0.845,Retention Review,Correct
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1170,logistic_balanced,"tenure=16m, plan=Basic, pay=Cash, calls=3",Yes (1),Yes (1),0.883,Retention Review,Correct
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1359,logistic_balanced,"tenure=42m, plan=Pro, pay=UPI, calls=2",Yes (1),No (0),0.311,No Action,Incorrect
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1566,logistic_balanced,"tenure=56m, plan=Pro, pay=UPI, calls=2",Yes (1),No (0),0.215,No Action,Incorrect
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1222,logistic_balanced,"tenure=5m, plan=Plus, pay=Cash, calls=1",No (0),Yes (1),0.712,Retention Review,Incorrect
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1112,logistic_balanced,"tenure=19m, plan=Pro, pay=AutoPay, calls=1",No (0),No (0),0.363,No Action,Correct
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1364,logistic_balanced,"tenure=37m, plan=Basic, pay=AutoPay, calls=1",No (0),No (0),0.302,No Action,Correct
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1181,logistic_balanced,"tenure=49m, plan=Pro, pay=AutoPay, calls=0",No (0),No (0),0.200,No Action,Correct
+Held-Out Test Evaluation,Churn Prediction,Held-out Test Set (customers.csv),MFN1470,logistic_balanced,"tenure=37m, plan=Plus, pay=UPI, calls=0",No (0),No (0),0.170,No Action,Correct
+Held-Out Test Evaluation,Support Ticket NLP,Held-out Test Set (tickets.csv),T715,TF-IDF (1-2) + MultinomialNB(0.1),sir bill romba adhigam this month why kindly do the needful,billing,billing,0.96,Auto-Route,Correct
+Held-Out Test Evaluation,Support Ticket NLP,Held-out Test Set (tickets.csv),T615,TF-IDF (1-2) + MultinomialNB(0.1),sir please schedule installation on sunday - customer id MFN1335,installation,installation,0.98,Auto-Route,Correct
+Held-Out Test Evaluation,Support Ticket NLP,Held-out Test Set (tickets.csv),T587,TF-IDF (1-2) + MultinomialNB(0.1),urgent: internet completely down in our street!!,no_connection,no_connection,0.99,Auto-Route,Correct
+Held-Out Test Evaluation,Support Ticket NLP,Held-out Test Set (tickets.csv),T515,TF-IDF (1-2) + MultinomialNB(0.1),"Hello video calls keep freezing, speed is low?",slow_speed,slow_speed,0.99,Auto-Route,Correct
+Held-Out Test Evaluation,Support Ticket NLP,Held-out Test Set (tickets.csv),T660,TF-IDF (1-2) + MultinomialNB(0.1),"bill paid, please activate connection soon",installation,billing,0.52,Auto-Route,Incorrect
+Illustrative CLI Probe,Support Ticket NLP,Illustrative CLI Probe (full model),CLI_01,TF-IDF (1-2) + MultinomialNB(0.1),Net not working since morning,Unlabeled Probe,no_connection,1.00,Auto-Route,N/A (Probe)
+Illustrative CLI Probe,Support Ticket NLP,Illustrative CLI Probe (full model),CLI_02,TF-IDF (1-2) + MultinomialNB(0.1),bill amount double this month,Unlabeled Probe,billing,1.00,Auto-Route,N/A (Probe)
+Illustrative CLI Probe,Support Ticket NLP,Illustrative CLI Probe (full model),CLI_03,TF-IDF (1-2) + MultinomialNB(0.1),hello,Unlabeled Probe,needs_human,0.36,Send to Agent,N/A (Probe)
+Illustrative CLI Probe,Support Ticket NLP,Illustrative CLI Probe (full model),CLI_04,TF-IDF (1-2) + MultinomialNB(0.1),[Tamil script: இணையம் வேலை செய்யவில்லை],Unlabeled Probe,needs_human,0.28,Send to Agent,N/A (Probe)

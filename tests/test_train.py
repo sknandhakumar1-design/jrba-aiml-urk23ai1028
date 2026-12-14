@@ -240,3 +240,26 @@ def test_official_dataset_training_workflow_and_outputs(
     assert metrics["logistic_balanced"]["recall"] == pytest.approx(0.600, abs=0.01)
     assert metrics["tree"]["f1"] == pytest.approx(0.296, abs=0.01)
     assert metrics["leakage"]["f1"] == pytest.approx(0.987, abs=0.01)
+
+
+def test_validate_empty_df_and_task03_wrapper_imports_train() -> None:
+    import importlib.util
+
+    empty_df = pd.DataFrame(columns=[*train.FEATURES, train.TARGET])
+    with pytest.raises(ValueError):
+        train.validate_dataset(empty_df, train.FEATURES)
+
+    wrapper_path = (
+        PROJECT_ROOT
+        / "Task03_TrainAndCompareModels"
+        / "URK23AI1028_Nandhakumar_AIMLEngineer_Task03_ModelCode.py"
+    )
+    spec = importlib.util.spec_from_file_location("task03_wrapper", wrapper_path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.split_data is train.split_data
+    assert mod.build_pipeline is train.build_pipeline
+    assert mod.evaluate is train.evaluate
+    assert mod.group_report is train.group_report
+    assert not hasattr(mod, "clean_text")

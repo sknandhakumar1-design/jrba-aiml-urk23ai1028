@@ -34,6 +34,7 @@ def _to_whole_int(series: pd.Series, column_name: str) -> pd.Series:
     return numeric.astype("int64")
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 3
 def clean_customers(raw: pd.DataFrame) -> pd.DataFrame:
     """Return a cleaned copy of the customer DataFrame using rules R1-R8."""
     original_columns = list(raw.columns)
@@ -50,7 +51,7 @@ def clean_customers(raw: pd.DataFrame) -> pd.DataFrame:
     # R3: Clean monthly_fee ("Rs 1,099" -> 1099) and cast to integer.
     fee_cleaned = (
         df["monthly_fee"]
-        .str.replace(r"(?i)^\s*rs\.?", "", regex=True)
+        .str.replace(r"(?i)rs\.?", "", regex=True)
         .str.replace(",", "", regex=False)
         .str.strip()
     )
@@ -90,6 +91,7 @@ def churn_rate_by(df: pd.DataFrame, column: str) -> pd.Series:
     return rates
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 3
 def _plot_churn_bar(
     ax: Axes,
     series: pd.Series,
@@ -130,6 +132,7 @@ def _plot_churn_bar(
         )
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 3
 def save_eda_chart(clean: pd.DataFrame, output_path: Path) -> None:
     """Generate and save the two-panel EDA chart to output_path."""
     payment_rates = churn_rate_by(clean, "payment_mode")
@@ -175,6 +178,7 @@ def _resolve_input_path(cli_path: str | None) -> Path:
     return Path(__file__).resolve().parent / DEFAULT_INPUT_PATH
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 3
 def main(argv: list[str] | None = None) -> int:
     """Run customer data preparation, save outputs, and print summary metrics."""
     parser = argparse.ArgumentParser(add_help=False)

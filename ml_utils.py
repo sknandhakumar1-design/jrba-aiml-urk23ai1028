@@ -10,6 +10,7 @@ def encode_labels(values):
     return [LABELS[str(v).strip().lower()] for v in values]
 
 
+# AI-assisted fix (Google Gemini), checked by me — AI_Log S.No 7
 def split_and_scale(X, y, test_size=0.25, seed=42):
     """Split first (stratified), then fit the scaler on the TRAINING rows only."""
     X_train, X_test, y_train, y_test = train_test_split(
@@ -23,6 +24,7 @@ def apply_threshold(probabilities, threshold=0.5):
     return [1 if p >= threshold else 0 for p in probabilities]
 
 
+# AI-assisted fix (Google Gemini), checked by me — AI_Log S.No 7
 def confusion_counts(y_true, y_pred):
     """Return (tn, fp, fn, tp) for 0/1 labels."""
     tn = fp = fn = tp = 0
@@ -38,6 +40,7 @@ def confusion_counts(y_true, y_pred):
     return tn, fp, fn, tp
 
 
+# AI-assisted fix (Google Gemini), checked by me — AI_Log S.No 7
 def precision_recall(y_true, y_pred):
     """precision = TP / (TP + FP), recall = TP / (TP + FN). Use 0.0 when the bottom is 0."""
     tn, fp, fn, tp = confusion_counts(y_true, y_pred)

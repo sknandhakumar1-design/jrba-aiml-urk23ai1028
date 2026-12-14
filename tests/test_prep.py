@@ -317,3 +317,30 @@ def test_main_default_path_in_temp_workspace(
     ]
     assert (tmp_path / "out" / "customers_clean.csv").is_file()
     assert (tmp_path / "out" / "eda.png").is_file()
+
+
+def test_clean_customers_handles_rs_variants_and_task02_wrapper_imports_prep() -> None:
+    import importlib.util
+
+    raw = pd.DataFrame(
+        [
+            _make_row(customer_id="MFN910", monthly_fee="Rs. 699"),
+            _make_row(customer_id="MFN911", monthly_fee="1,099 Rs"),
+        ],
+        columns=COLUMNS,
+    )
+    cleaned = prep.clean_customers(raw)
+    assert list(cleaned["monthly_fee"]) == [699, 1099]
+
+    wrapper_path = (
+        PROJECT_ROOT
+        / "Task02_DataPreparation"
+        / "URK23AI1028_Nandhakumar_AIMLEngineer_Task02_DataPreparationCode.py"
+    )
+    spec = importlib.util.spec_from_file_location("task02_wrapper", wrapper_path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.clean_customers is prep.clean_customers
+    assert mod.load_raw is prep.load_raw
+    assert not hasattr(mod, "split_data")

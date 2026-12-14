@@ -19,6 +19,7 @@ CATEGORIES = ["billing", "installation", "no_connection", "slow_speed"]
 DEFAULT_TICKETS_PATH = Path("data") / "tickets.csv"
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 6
 def clean_text(text: str) -> str:
     """Lowercase text, keep only a-z, 0-9, and single spaces, and strip edges."""
     if text is None or (isinstance(text, float) and math.isnan(text)):
@@ -29,6 +30,7 @@ def clean_text(text: str) -> str:
     return cleaned.strip()
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 6
 def build_text_model() -> Pipeline:
     """Return the prescribed TF-IDF (1-2 grams) + MultinomialNB(alpha=0.1) pipeline."""
     return Pipeline(
@@ -53,6 +55,7 @@ def _validate_tickets_df(df: pd.DataFrame) -> None:
         raise ValueError("Tickets DataFrame must not contain empty category labels.")
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 6
 def train_and_evaluate(
     df: pd.DataFrame,
 ) -> tuple[Pipeline, dict[str, float], pd.Series, pd.Series]:
@@ -78,6 +81,7 @@ def train_and_evaluate(
     return model, metrics, X_test, y_test
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 6
 def top_words(model: Pipeline, category: str, n: int = 5) -> list[str]:
     """Return top n words/bigrams by feature_log_prob_ for category (ties A-Z)."""
     nb = model.named_steps["nb"]
@@ -99,6 +103,7 @@ def top_words(model: Pipeline, category: str, n: int = 5) -> list[str]:
     return [str(word) for _, word in ranked[:n]]
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 6
 def predict_ticket(
     model: Pipeline,
     text: str,
@@ -127,6 +132,7 @@ def _resolve_tickets_path() -> Path:
     return Path(__file__).resolve().parent / DEFAULT_TICKETS_PATH
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 6
 def main(argv: list[str] | None = None) -> int:
     """Train on all tickets and classify the CLI-supplied support message."""
     args = sys.argv[1:] if argv is None else list(argv)

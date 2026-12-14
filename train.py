@@ -67,6 +67,7 @@ def validate_dataset(df: pd.DataFrame, features: list[str], target: str = TARGET
         raise ValueError(f"Target column '{target}' must contain only binary 0 and 1.")
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 4
 def split_data(
     df: pd.DataFrame,
     features: list[str] = FEATURES,
@@ -82,6 +83,7 @@ def split_data(
     )
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 4
 def build_pipeline(
     model: Any,
     numeric: list[str] = NUMERIC,
@@ -110,6 +112,7 @@ def build_pipeline(
     )
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 4
 def evaluate(pipe: Pipeline, X_test: pd.DataFrame, y_test: pd.Series) -> dict[str, Any]:
     """Evaluate a fitted pipeline on test features and binary labels."""
     predictions = pipe.predict(X_test)
@@ -131,6 +134,7 @@ def evaluate(pipe: Pipeline, X_test: pd.DataFrame, y_test: pd.Series) -> dict[st
     }
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 4
 def group_report(
     y_true: Iterable[int],
     y_pred: Iterable[int],
@@ -247,6 +251,7 @@ def _create_prescribed_models() -> dict[str, Any]:
     }
 
 
+# AI-assisted (Google Gemini), checked by me — AI_Log S.No 4
 def main(argv: list[str] | None = None) -> int:
     """Train, evaluate, cross-validate, and check fairness for churn models."""
     parser = argparse.ArgumentParser(add_help=False)
