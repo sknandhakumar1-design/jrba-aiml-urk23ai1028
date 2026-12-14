@@ -1,6 +1,13 @@
-# Malligai Fibernet (ConnectPlus) — JRBA AI/ML Developer Assessment
+# jrba-aiml-urk23ai1028
 
-Customer churn analysis, leak-free churn modeling, and NLP support-ticket classification for **Malligai Fibernet** (Madurai).
+AI/ML Developer assessment project for ConnectPlus (Malligai Fibernet, Madurai), featuring customer churn prediction, exploratory data analysis, model evaluation and fairness analysis, NLP-based support ticket classification, and automated testing with GitHub Actions.
+
+## Setup
+
+```bash
+python -m venv .venv
+pip install -r requirements.txt
+```
 
 ## Commands
 
@@ -15,7 +22,7 @@ Customer churn analysis, leak-free churn modeling, and NLP support-ticket classi
 - **Objective:** Identify six defects in `ml_utils.py`, expose each with a failing pytest test before fixing, commit each test + fix in its own `Fix:` commit, and run automated CI tests.
 - **Six Fixed Functions in `ml_utils.py`:** `encode_labels`, `split_and_scale`, `apply_threshold`, `confusion_counts`, `precision_recall`, and `f1`.
 - **Bug Documentation:** See [BUGS.md](BUGS.md).
-- **Task 4 Deliverables:** Stored in `Task04_ModelEvaluation/` (`URK23AI1028_Nandha_AIMLEngineer_Task04_ModelEvaluationReport.pdf` and `URK23AI1028_Nandha_AIMLEngineer_Task04_EvaluationMetrics.xlsx`).
+- **Task 4 Deliverables:** Stored in `Task04_ModelEvaluation/`.
 - **GitHub Actions Workflow:** Defined in `.github/workflows/tests.yml` (runs `python -m pytest -v` on Python 3.12 on `push` and `pull_request`).
 
 ## Running Tests

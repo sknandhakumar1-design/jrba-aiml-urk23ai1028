@@ -3,6 +3,13 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+out/
+*.pkl
+*.joblib
+*.log
+.env
+.vscode/
+.idea/
 node_modules/
 COTPOT_Section2_Student_File_Naming_and_Upload_Guide_14_IT_Roles (1).pdf
 JRBA_Section2_AIML_Developer (1).pdf

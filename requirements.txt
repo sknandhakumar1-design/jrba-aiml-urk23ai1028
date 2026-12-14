@@ -2,6 +2,3 @@ pandas
 scikit-learn
 matplotlib
 pytest
-openpyxl
-reportlab
-pypdf
