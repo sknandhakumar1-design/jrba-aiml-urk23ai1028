@@ -41,3 +41,17 @@ def test_encode_labels_ignores_case_and_spaces():
 def test_encode_labels_unknown_raises_key_error():
     with pytest.raises(KeyError):
         ml_utils.encode_labels(["maybe"])
+
+
+def test_split_and_scale_fits_scaler_on_training_rows_only():
+    X = [[float(i), float(i * i)] for i in range(40)]
+    y = [0] * 28 + [1] * 12
+
+    X_train_s, X_test_s, y_train, y_test, scaler = ml_utils.split_and_scale(X, y)
+
+    assert len(X_train_s) == 30
+    assert len(X_test_s) == 10
+    assert len(y_train) == 30
+    assert sum(y_test) == 3
+    assert X_train_s.mean(axis=0) == pytest.approx([0.0, 0.0], abs=1e-6)
+    assert X_train_s.std(axis=0) == pytest.approx([1.0, 1.0], abs=1e-6)
